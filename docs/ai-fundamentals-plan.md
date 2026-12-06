@@ -35,8 +35,8 @@ Learning Notes link into the Fundamentals (e.g. "see *Attention*") — recent-pa
 
 ```
 Obsidian vault
-└── Learn/AI-Fundamentals/            ← a git clone of github.com/franciscomesquitaAI/AI-Fundamentals
-    ├── map.md                 ← the mindmap (the roadmap as a nested list)
+└── Learn/AI-Fundamentals/            ← a git clone of github.com/franciscomesquitaAI/AI-Fundamentals-Study
+    ├── Map.md                 ← the mindmap (the roadmap as a nested list)
     ├── DFS-BFS.md             ← one note per topic
     ├── A-Star.md
     ├── demos/                 ← interactive HTML/JS demos
@@ -44,7 +44,7 @@ Obsidian vault
           │
           │  git push   (terminal, or the Obsidian Git plugin)
           ▼
-github.com/franciscomesquitaAI/AI-Fundamentals
+github.com/franciscomesquitaAI/AI-Fundamentals-Study
           │
           │  submodule — same as Learning_Notes (update_submodules.sh)
           ▼
@@ -53,12 +53,12 @@ franciscomesquitaAI.github.io/_fundamentals/   ← Jekyll collection, rendered a
 
 **Improvement over the Learning Notes setup:** no wrapper post per note. The submodule *is* the Jekyll collection, and each note's Obsidian properties *are* its Jekyll front matter. Writing a note = write in Obsidian, push, update submodule. Nothing to copy by hand.
 
-Only the `AI-Fundamentals` folder is a repo — the rest of the vault (private notes, work notes) is never pushed.
+Only the `AI-Fundamentals` folder is a repo (a clone of `AI-Fundamentals-Study`) — the rest of the vault (private notes, work notes) is never pushed.
 
 ### Publishing a note (day to day)
 
 ```
-Write in Obsidian  →  git push (AI-Fundamentals repo)  →  run update_submodules.sh  →  live on site
+Write in Obsidian  →  git push (AI-Fundamentals-Study repo)  →  run update_submodules.sh  →  live on site
 ```
 
 Same flow as Learning Notes, minus the wrapper post in `_posts/`. A pushed note appears automatically in the *All notes* list and at `/fundamentals/<note-name>/`.
@@ -67,7 +67,7 @@ Same flow as Learning Notes, minus the wrapper post in `_posts/`. A pushed note 
 
 ### One-time setup checklist
 
-- [ ] Create the `AI-Fundamentals` repo on GitHub and clone it into the vault at `Learn/AI-Fundamentals/`
+- [x] Create the `AI-Fundamentals-Study` repo on GitHub and clone it into the vault at `Learn/AI-Fundamentals/`
 - [ ] Obsidian: *New link format* → **Relative path to file**; replace the old template with [`note-template.md`](note-template.md)
 - [ ] Add the repo to the site as a submodule at `_fundamentals/`
 
@@ -75,7 +75,7 @@ Same flow as Learning Notes, minus the wrapper post in `_posts/`. A pushed note 
 
 - **Links:** set *Files & Links → New link format* to **Relative path to file** (currently *Absolute path in vault*, which would break on the site). Keep *Use [[Wikilinks]]* **off** (already off). Links then look like `[DFS, BFS](DFS-BFS.md)`, which work in Obsidian *and* on the site (GitHub Pages' `jekyll-relative-links` turns `.md` links into page URLs).
 - **File names:** hyphenated, no spaces (`Attention-QKV.md`, not `Attention QKV.md`) — they become URLs.
-- **Images:** keep using the image uploader (as in Learning Notes, images go to imgur) — works everywhere with no path issues.
+- **Images:** stored in the notes repo at `images/` (not imgur: anonymous imgur uploads can't be managed and old ones have been purged). Linked as `images/x.png`; `note.html` rewrites that to `/fundamentals/images/x.png`. Pasted images get there via the **Attachment Management** plugin with a folder override for `Learn/AI-Fundamentals` only; its vault-wide settings mirror Obsidian's defaults so Learning Notes (vault `assets/` + Image Upload Toolkit → imgur) is unchanged. Never run its *Rearrange all linked attachments* command (it moves attachments vault-wide).
 - **Excalidraw:** keep sources in `drawings/`; export PNG/SVG and embed the uploaded image in the note. Optionally enable the plugin's *Auto-export SVG*.
 - **Template:** replace `Templates/Foundational knowledge template.md` with [`note-template.md`](note-template.md) (see *Note structure* below).
 
@@ -135,13 +135,13 @@ code from scratch, a worked example, a demo. Any order, any headings.>
 
 ## How it looks on the site
 
-- **Fundamentals page (navbar link)** — `map.md` rendered as an **interactive mindmap** with [markmap](https://markmap.js.org/) (CDN): zoom, pan, collapsible branches, same look as the Obsidian mindmap. Topics with a published note are clickable and show their status emoji; topics without a note stay grey. The filling-in map *is* the progress indicator.
+- **Fundamentals page (navbar link)** — `Map.md` rendered as an **interactive mindmap** with [markmap](https://markmap.js.org/) (CDN): zoom, pan, collapsible branches, same look as the Obsidian mindmap. Topics with a published note are clickable and show their status emoji; topics without a note stay grey. The filling-in map *is* the progress indicator.
 - **All notes list** — below the map on the same page, built automatically from the collection: most recently updated first, with status emoji, subtitle and date. Covers what the map can't: phones, scanning every note at once, search engines, and what's new for returning visitors.
 - **Note page** — the note, plus: status badge, `builds-on` / `related` links, automatic backlinks ("referenced by…"), last updated.
 - **Links from Learning Notes** — paper posts link into the relevant fundamentals note. Fundamentals notes are *not* listed in the chronological Learning Notes feed: they get revised, so dated posts would misrepresent them.
 - **Paths (optional, later)** — curated routes through existing notes, e.g. *From neuron to GPT*.
 
-### `map.md`
+### `Map.md`
 
 The roadmap as a nested Markdown list (the format markmap reads). Linking a topic is just adding a link when its note exists:
 
@@ -162,13 +162,13 @@ Topics that appear in several areas (attention in Deep Learning *and* LLM Intern
 ```
 franciscomesquitaAI.github.io/
 ├── _config.yml               ← collection, defaults, relative_links for collections
-├── _fundamentals/                   ← submodule → AI-Fundamentals
+├── _fundamentals/                   ← submodule → AI-Fundamentals-Study
 ├── _layouts/note.html        ← status, builds-on, related, backlinks
 ├── _includes/
 │   ├── mathjax.html          ← math (site currently has none)
 │   ├── mermaid.html          ← Mermaid diagrams (Obsidian renders them natively)
 │   └── demo.html             ← iframe embed for demos/*.html
-└── Fundamentals.html         ← explanation + markmap mindmap (live; map currently in _includes/fundamentals-map.md)
+└── Fundamentals.html         ← explanation + markmap mindmap (live; reads the map from _fundamentals/Map.md)
 ```
 
 ```yaml
@@ -200,7 +200,7 @@ defaults:
 | Medium | In Obsidian | On the site |
 |---|---|---|
 | Text + math | `$$...$$` | MathJax |
-| Hand drawings | Excalidraw → export → upload | Image |
+| Hand drawings | Excalidraw → copy as PNG → paste (lands in `images/`) | Image |
 | Diagrams | ```` ```mermaid ```` blocks | Mermaid include |
 | Animations | GIF / MP4 upload | Image / video |
 | Interactive demos | `demos/<name>.html` (self-contained HTML/JS) | Embedded via `demo.html` |
@@ -214,7 +214,7 @@ defaults:
 ## Existing material to migrate
 
 Already in the vault (`Learn/Notes/`):
-- `Fundamental Learning - AI Mindmap.md` → becomes `map.md`
+- `Fundamental Learning - AI Mindmap.md` → became `Map.md` (with the site's newer map content)
 - `DFS-BFS.md` → template only, not written yet — natural first note
 - `Classical AI Algorithms.md` → hub note with a `[[DFS-BFS]]` wikilink; superseded by the map (the area branch replaces hub notes)
 
@@ -223,10 +223,11 @@ Already in the vault (`Learn/Notes/`):
 - ✅ **Fundamentals tab live** (`Fundamentals.html`): explanation + interactive markmap mindmap. Subtitle: *"What I cannot create, I do not understand."* (Feynman).
 - ✅ **All notes list** below the map, and the `fundamentals` collection registered in `_config.yml` (permalink `/fundamentals/:name/`). Shows a placeholder until notes exist.
 - ✅ **Note structure** defined: [`note-template.md`](note-template.md), status criteria, writing process.
-- The map currently lives in `_includes/fundamentals-map.md`. Once the `AI-Fundamentals` repo exists, it moves to `map.md` there and the page includes it from the submodule.
+- ✅ **Map moved** to `Map.md` in the notes repo; `Fundamentals.html` reads it from the submodule and turns `[Topic](Note.md)` links into note URLs with the status emoji. `_includes/fundamentals-map.md` removed.
+- ✅ **Site side built and verified locally** (Docker, `github-pages` gem, `--safe`): submodule `_fundamentals/`, `note.html` layout (status badge, updated date, builds-on / related, backlinks), MathJax / Mermaid / demo includes, `relative_links` for the collection, `README.md` / `Map.md` / `drawings/` excluded from the build.
 
 ## Next steps
 
-1. **Create the `AI-Fundamentals` GitHub repo** and clone it into the vault at `Learn/AI-Fundamentals/`; move the three existing files in; apply the Obsidian link settings.
-2. **Build the site side** — submodule at `_fundamentals/`, `note.html` layout, MathJax / Mermaid / demo includes; run locally to verify links, math, and the map.
+1. ~~**Create the GitHub repo**~~ ✅ [`AI-Fundamentals-Study`](https://github.com/franciscomesquitaAI/AI-Fundamentals-Study) created and cloned into the vault at `Learn/AI-Fundamentals/`; `DFS-BFS.md` and the mindmap moved in. Renamed to `Map.md`, link format set to relative, first push done.
+2. ~~**Build the site side**~~ ✅ Built and verified locally. **Go live only once DFS-BFS reaches 🌱 seed:** every note in the repo with front matter is published (add `published: false` to a note's properties to hold it back).
 3. **Write DFS-BFS as the first note** — with at least one non-text medium (a drawing of the traversal order, or a small step-through demo) — and use it to test the note structure before writing the rest.

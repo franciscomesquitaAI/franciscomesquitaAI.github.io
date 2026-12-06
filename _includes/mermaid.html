@@ -1,0 +1,16 @@
+<!-- Mermaid: loaded only on pages with `mermaid: true`.
+     kramdown renders ```mermaid blocks as highlighted code; turn them back into
+     <pre class="mermaid"> so Mermaid can draw them, the same way Obsidian does. -->
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  document.querySelectorAll("div.language-mermaid, pre > code.language-mermaid").forEach(function (block) {
+    var source = block.textContent;
+    var target = block.matches("code") ? block.parentElement : block;
+    var pre = document.createElement("pre");
+    pre.className = "mermaid";
+    pre.textContent = source;
+    target.replaceWith(pre);
+  });
+  mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+  await mermaid.run({ querySelector: "pre.mermaid" });
+</script>

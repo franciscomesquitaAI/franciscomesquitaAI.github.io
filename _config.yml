@@ -263,11 +263,16 @@ kramdown:
 paginate: 10
 paginate_path: "/LearningNotes/page:num/"
 
-# Fundamentals notes (the _fundamentals/ folder, a submodule of the AI-Fundamentals repo)
+# Fundamentals notes (the _fundamentals/ folder, a submodule of the AI-Fundamentals-Study repo)
 collections:
   fundamentals:
     output: true
-    permalink: /fundamentals/:name/
+    # no collection permalink: other files (images/, demos/) keep their path, e.g. /fundamentals/images/x.png
+
+# Turn [text](Other-Note.md) links into page URLs, inside the fundamentals collection too
+relative_links:
+  enabled: true
+  collections: true
 
 # Default YAML values (more information on Jekyll's site)
 defaults:
@@ -279,6 +284,14 @@ defaults:
       layout: "post"
       comments: true  # add comments to all blog posts
       social-share: true # add social media sharing buttons to all blog posts
+  -
+    scope:
+      path: ""
+      type: "fundamentals"
+    values:
+      layout: "note"
+      permalink: /fundamentals/:name/  # notes only: DFS-BFS.md -> /fundamentals/dfs-bfs/
+      comments: true
   -
     scope:
       path: "" # any file that's not a post will be a "page" layout by default
@@ -295,6 +308,10 @@ exclude:
   - README.md
   - screenshot.png
   - docs/
+  # Notes repo files that are not notes (Map.md is read by Fundamentals.html instead)
+  - _fundamentals/README.md
+  - _fundamentals/Map.md
+  - _fundamentals/drawings/
 
 plugins:
   - jekyll-paginate

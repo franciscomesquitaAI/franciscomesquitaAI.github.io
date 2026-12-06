@@ -1,0 +1,10 @@
+{% comment %}
+  Embed an interactive demo from the notes repo's demos/ folder.
+  Usage in a note (Liquid tag):  include demo.html src="demos/bfs-grid.html" height="420"
+{% endcomment %}
+{% assign demo_url = "/fundamentals/" | append: include.src | relative_url %}
+<div class="note-demo" style="margin: 1.5rem 0;">
+  <iframe src="{{ demo_url }}" title="{{ include.title | default: 'Interactive demo' }}" loading="lazy"
+          style="width: 100%; height: {{ include.height | default: 420 }}px; border: 1px solid #DDDDDD; border-radius: 4px;"></iframe>
+  <div style="font-size: 0.8rem; text-align: right;"><a href="{{ demo_url }}" target="_blank" rel="noopener">Open full screen ↗</a></div>
+</div>

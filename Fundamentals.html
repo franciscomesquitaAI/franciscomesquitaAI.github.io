@@ -50,9 +50,26 @@ subtitle: What I cannot create, I do not understand.
   Topics with a published note become links.
 </p>
 
+{% comment %}
+  The map is Map.md in the notes repo (the _fundamentals/ submodule), the same file as in Obsidian.
+  Links to notes in it look like [DFS, BFS](DFS-BFS.md): turn each into the note's page URL plus its status emoji.
+{% endcomment %}
+{% capture fundamentals_map %}{% include_relative _fundamentals/Map.md %}{% endcapture %}
+{% for note in site.fundamentals %}
+  {% assign md_link = "](" | append: note.slug | append: ".md)" %}
+  {% case note.status %}
+    {% when "solid" %}{% assign note_emoji = "🌳" %}
+    {% when "growing" %}{% assign note_emoji = "🌿" %}
+    {% else %}{% assign note_emoji = "🌱" %}
+  {% endcase %}
+  {% assign note_url = note.url | relative_url %}
+  {% assign site_link = "](" | append: note_url | append: ") " | append: note_emoji %}
+  {% assign fundamentals_map = fundamentals_map | replace: md_link, site_link %}
+{% endfor %}
+
 <div class="markmap fundamentals-map">
 <script type="text/template">
-{% include fundamentals-map.md %}
+{{ fundamentals_map }}
 </script>
 </div>
 

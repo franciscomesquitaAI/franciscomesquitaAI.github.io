@@ -14,3 +14,6 @@
 [submodule "Projects/AI_Travel_Assistant"]
 	path = Projects/AI_Travel_Assistant
 	url = https://github.com/franciscomesquitaAI/AI_Travel_Assistant.git
+[submodule "_fundamentals"]
+	path = _fundamentals
+	url = https://github.com/franciscomesquitaAI/AI-Fundamentals-Study.git
