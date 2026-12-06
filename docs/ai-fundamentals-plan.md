@@ -17,7 +17,7 @@ Notes are written in **Obsidian** and pushed to **GitHub**; the site pulls them 
 1. **The map is the backbone, not a chapter order.** The mindmap shows the whole territory; I explore it in whatever order curiosity takes me.
 2. **Every note stands on its own.** Prerequisites are links (`builds-on`), not a forced sequence.
 3. **Explain it my way.** Each note uses whatever made the idea click: prose, math, hand drawings, diagrams, animations, interactive demos, code.
-4. **Publish early, grow over time.** Notes carry a maturity status (🌱 seed → 🌿 growing → 🌳 solid). A rough note is better than an unpublished one.
+4. **Publish early, grow over time.** Notes carry a maturity status (🌱 seed → 🌿 growing → 🌳 solid). A rough note is better than an unpublished one. Each stage has a concrete bar (see *Note structure*).
 5. **Open questions are public.** The template's *Open Questions* section stays in the published note — showing what I don't understand yet is part of the method.
 6. **Build it to understand it.** Where it helps, implement from scratch (plain Python / NumPy before frameworks).
 
@@ -61,7 +61,7 @@ Only the `AI-Fundamentals` folder is a repo — the rest of the vault (private n
 - **File names:** hyphenated, no spaces (`Attention-QKV.md`, not `Attention QKV.md`) — they become URLs.
 - **Images:** keep using the image uploader (as in Learning Notes, images go to imgur) — works everywhere with no path issues.
 - **Excalidraw:** keep sources in `drawings/`; export PNG/SVG and embed the uploaded image in the note. Optionally enable the plugin's *Auto-export SVG*.
-- **Template:** update `Templates/Foundational knowledge template.md` with the properties below.
+- **Template:** replace `Templates/Foundational knowledge template.md` with [`note-template.md`](note-template.md) (see *Note structure* below).
 
 ### Note properties (= Jekyll front matter)
 
@@ -78,7 +78,44 @@ updated: 2026-10-03
 ---
 ```
 
-Body follows the existing *Foundational knowledge* template: Definition / Overview → Key Concepts → How It Works → Example / Visualization → Applications → Notes / Insights → References → Open Questions.
+## Note structure
+
+**Fixed frame, free middle.** A few parts are required in every note, and everything between them is free. This replaces the old 8-section *Foundational knowledge* template (Definition / Overview → Key Concepts → How It Works → Example / Visualization → Applications → Notes / Insights → References → Open Questions), which forced filler sections and one way of explaining onto every topic.
+
+Template: [`note-template.md`](note-template.md).
+
+```markdown
+**In one sentence:** <the idea, as if to a smart friend>
+
+**Why it matters:** <what problem it solves, or what breaks without it>
+
+---
+
+<FREE ZONE: whatever made it click. Intuition, drawing, math,
+code from scratch, a worked example, a demo. Any order, any headings.>
+
+---
+
+## Open questions
+## References
+```
+
+- **Fixed parts** (properties, one sentence, why it matters, open questions, references) are what the site relies on and what make any note readable in 10 seconds.
+- **Write the one sentence first.** If I can't write it, I'm not ready to write the note. This is the Feynman test, built into the template.
+
+### Status criteria
+
+- 🌱 **seed:** the one-sentence summary and rough notes exist
+- 🌿 **growing:** explained in my own words, with at least one visual or piece of code
+- 🌳 **solid:** built from scratch, I could teach it without notes, and I know where its limits are
+
+### Writing process
+
+1. **Blank page first.** Before reading anything, write what I already know. The gaps become the first open questions.
+2. **Study.** Read and watch until those gaps close.
+3. **Build it.** The smallest version that runs (e.g. DFS in 20 lines of Python).
+4. **Explain it.** Fill the free zone with whatever made it click, often the bug I hit while building it.
+5. **Publish as 🌱 or 🌿.** Don't wait for 🌳.
 
 ## How it looks on the site
 
@@ -172,4 +209,4 @@ Already in the vault (`Learn/Notes/`):
 
 1. **Create the `AI-Fundamentals` GitHub repo** and clone it into the vault at `Learn/AI-Fundamentals/`; move the three existing files in; apply the Obsidian link settings.
 2. **Build the site side** — submodule at `_fundamentals/`, `note.html` layout, markmap `Fundamentals.md`, MathJax / Mermaid / demo includes, navbar link; run locally to verify links, math, and the map.
-3. **Write DFS-BFS as the first note** — with at least one non-text medium (a drawing of the traversal order, or a small step-through demo) — and use it as the template for the rest.
+3. **Write DFS-BFS as the first note** — with at least one non-text medium (a drawing of the traversal order, or a small step-through demo) — and use it to test the note structure before writing the rest.
