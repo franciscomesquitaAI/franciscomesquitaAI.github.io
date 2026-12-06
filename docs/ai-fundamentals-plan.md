@@ -55,6 +55,22 @@ franciscomesquitaAI.github.io/_fundamentals/   ← Jekyll collection, rendered a
 
 Only the `AI-Fundamentals` folder is a repo — the rest of the vault (private notes, work notes) is never pushed.
 
+### Publishing a note (day to day)
+
+```
+Write in Obsidian  →  git push (AI-Fundamentals repo)  →  run update_submodules.sh  →  live on site
+```
+
+Same flow as Learning Notes, minus the wrapper post in `_posts/`. A pushed note appears automatically in the *All notes* list and at `/fundamentals/<note-name>/`.
+
+**Watch out:** `update_submodules.sh` runs `git add .`, so it commits *everything* changed in the site repo, not just the submodules. Make sure there are no half-finished site edits when running it.
+
+### One-time setup checklist
+
+- [ ] Create the `AI-Fundamentals` repo on GitHub and clone it into the vault at `Learn/AI-Fundamentals/`
+- [ ] Obsidian: *New link format* → **Relative path to file**; replace the old template with [`note-template.md`](note-template.md)
+- [ ] Add the repo to the site as a submodule at `_fundamentals/`
+
 ### One-time Obsidian setup
 
 - **Links:** set *Files & Links → New link format* to **Relative path to file** (currently *Absolute path in vault*, which would break on the site). Keep *Use [[Wikilinks]]* **off** (already off). Links then look like `[DFS, BFS](DFS-BFS.md)`, which work in Obsidian *and* on the site (GitHub Pages' `jekyll-relative-links` turns `.md` links into page URLs).
@@ -120,7 +136,9 @@ code from scratch, a worked example, a demo. Any order, any headings.>
 ## How it looks on the site
 
 - **Fundamentals page (navbar link)** — `map.md` rendered as an **interactive mindmap** with [markmap](https://markmap.js.org/) (CDN): zoom, pan, collapsible branches, same look as the Obsidian mindmap. Topics with a published note are clickable and show their status emoji; topics without a note stay grey. The filling-in map *is* the progress indicator.
+- **All notes list** — below the map on the same page, built automatically from the collection: most recently updated first, with status emoji, subtitle and date. Covers what the map can't: phones, scanning every note at once, search engines, and what's new for returning visitors.
 - **Note page** — the note, plus: status badge, `builds-on` / `related` links, automatic backlinks ("referenced by…"), last updated.
+- **Links from Learning Notes** — paper posts link into the relevant fundamentals note. Fundamentals notes are *not* listed in the chronological Learning Notes feed: they get revised, so dated posts would misrepresent them.
 - **Paths (optional, later)** — curated routes through existing notes, e.g. *From neuron to GPT*.
 
 ### `map.md`
@@ -203,10 +221,12 @@ Already in the vault (`Learn/Notes/`):
 ## Status
 
 - ✅ **Fundamentals tab live** (`Fundamentals.html`): explanation + interactive markmap mindmap. Subtitle: *"What I cannot create, I do not understand."* (Feynman).
+- ✅ **All notes list** below the map, and the `fundamentals` collection registered in `_config.yml` (permalink `/fundamentals/:name/`). Shows a placeholder until notes exist.
+- ✅ **Note structure** defined: [`note-template.md`](note-template.md), status criteria, writing process.
 - The map currently lives in `_includes/fundamentals-map.md`. Once the `AI-Fundamentals` repo exists, it moves to `map.md` there and the page includes it from the submodule.
 
 ## Next steps
 
 1. **Create the `AI-Fundamentals` GitHub repo** and clone it into the vault at `Learn/AI-Fundamentals/`; move the three existing files in; apply the Obsidian link settings.
-2. **Build the site side** — submodule at `_fundamentals/`, `note.html` layout, markmap `Fundamentals.md`, MathJax / Mermaid / demo includes, navbar link; run locally to verify links, math, and the map.
+2. **Build the site side** — submodule at `_fundamentals/`, `note.html` layout, MathJax / Mermaid / demo includes; run locally to verify links, math, and the map.
 3. **Write DFS-BFS as the first note** — with at least one non-text medium (a drawing of the traversal order, or a small step-through demo) — and use it to test the note structure before writing the rest.
