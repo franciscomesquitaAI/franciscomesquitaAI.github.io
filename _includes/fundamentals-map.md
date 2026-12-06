@@ -43,9 +43,8 @@ markmap:
 - Custom loss implementations
 
 ### Training Functions
-- Forward pass
 - Backpropagation: gradient per layer
-- Weight updates: SGD, Adam, RMSProp
+- Weight updates: SGD, Adam, AdamW, RMSProp
 
 ### Regularization & Stabilization
 - Dropout
@@ -81,11 +80,29 @@ markmap:
 - Feedforward sublayer computation
 - Masking: causal masks
 
-## Modern AI / Generative Models
+## Representation Learning
 
-### Tokenization & Embeddings
-- Vocabulary: BPE, WordPiece
-- Token embeddings, positional embeddings
+### Autoencoders
+- Encoder, bottleneck, decoder
+- Reconstruction loss
+- Denoising autoencoders
+
+### Variational Autoencoders
+- Latent distributions
+- Reparameterization trick
+- ELBO: reconstruction + KL term
+
+### Word Embeddings
+- word2vec: skip-gram, CBOW
+- Negative sampling
+- GloVe
+
+### Contrastive Learning
+- Positive & negative pairs
+- InfoNCE loss
+- SimCLR, CLIP
+
+## Modern AI / Generative Models
 
 ### Training Pipelines
 - Mini-batch computation
@@ -96,6 +113,11 @@ markmap:
 ### Generative Models
 - GAN: generator/discriminator update
 - Diffusion: forward & reverse processes
+
+### Vision Transformers
+- Patch embeddings
+- Class token & position embeddings
+- ViT vs. CNN inductive biases
 
 ### Reinforcement Learning
 - Q-table update
@@ -109,9 +131,8 @@ markmap:
 - GPU / TPU tensor operations
 - Mixed precision computation
 - Memory optimization for tensors
-
-### Data Pipelines
-- Preprocessing, augmentation, batching
+- Distributed training: data, tensor & pipeline parallelism
+- Gradient synchronization
 
 ### Debugging & Visualization
 - TensorBoard metrics
@@ -120,28 +141,20 @@ markmap:
 
 ## Language Models & LLM Internals
 
-### Tokenization & Input Functions
-- Subword tokenization, vocabulary lookup
-- Positional encoding application
-
-### Embedding Functions
-- Token embedding computation
+### Tokenization & Embeddings
+- Subword tokenization: BPE, WordPiece
+- Vocabulary lookup, token embeddings
+- Positional encodings
 - Contextualization per transformer layer
 
-### Transformer Operations (LLM-specific)
-- Attention: Q, K, V computation
-- Multi-head attention: concat, project
-- Residual connections
-- LayerNorm
-- Feedforward computation
-- Masking: causal attention
+### Architecture Variants
+- Decoder-only stacks
+- Mixture of Experts: router, expert layers, load balancing
 
-### Training Pipeline
-- Forward pass: logits computation
-- Loss: cross-entropy for next-token
-- Backprop: gradient through attention & residual
-- Optimizers: AdamW, weight decay, learning rate schedules
-- Distributed training: gradient synchronization
+### Training Objective & Scale
+- Next-token prediction from logits
+- Scaling laws: parameters, data, compute
+- Compute-optimal training (Chinchilla)
 
 ### Inference & Decoding Functions
 - Sampling: greedy, beam search, top-k, top-p
@@ -157,3 +170,14 @@ markmap:
 - Perplexity computation
 - Benchmarking
 - Bias, toxicity, alignment
+
+### Retrieval & Agents
+- RAG: embeddings, vector search, context injection
+- Tool use & function calling
+- Agent loops: plan, act, observe
+
+### Interpretability
+- Probing & attention patterns
+- Features & superposition
+- Sparse autoencoders
+- Circuits & attribution graphs
