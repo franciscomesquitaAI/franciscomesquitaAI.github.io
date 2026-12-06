@@ -17,6 +17,12 @@ subtitle: What I cannot create, I do not understand.
   }
   .fundamentals-map > svg { width: 100%; height: 100%; }
   .map-hint { font-size: 0.9rem; color: #777777; }
+  .notes-list { list-style: none; padding-left: 0; }
+  .notes-list li { padding: 0.6rem 0; border-bottom: 1px solid #EEEEEE; }
+  .notes-list .note-status { margin-right: 0.4rem; }
+  .notes-list .note-title { font-weight: 600; }
+  .notes-list .note-subtitle { display: block; color: #555555; font-size: 0.95rem; }
+  .notes-list .note-updated { display: block; color: #999999; font-size: 0.8rem; }
 </style>
 
 <p>
@@ -49,5 +55,30 @@ subtitle: What I cannot create, I do not understand.
 {% include fundamentals-map.md %}
 </script>
 </div>
+
+<h2>All notes</h2>
+
+{% assign notes = site.fundamentals | sort: "updated", "first" | reverse %}
+{% if notes.size > 0 %}
+<p class="map-hint">Most recently updated first.</p>
+<ul class="notes-list">
+  {% for note in notes %}
+  <li>
+    <span class="note-status" title="{{ note.status | default: 'seed' }}">
+      {%- case note.status -%}
+        {%- when "solid" -%}🌳
+        {%- when "growing" -%}🌿
+        {%- else -%}🌱
+      {%- endcase -%}
+    </span>
+    <a class="note-title" href="{{ note.url | relative_url }}">{{ note.title }}</a>
+    {% if note.subtitle and note.subtitle != "" %}<span class="note-subtitle">{{ note.subtitle }}</span>{% endif %}
+    {% if note.updated %}<span class="note-updated">Updated {{ note.updated | date: "%b %-d, %Y" }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No notes published yet. The first one, on DFS &amp; BFS, is on its way.</p>
+{% endif %}
 
 <script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18.12"></script>

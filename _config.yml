@@ -263,6 +263,12 @@ kramdown:
 paginate: 10
 paginate_path: "/LearningNotes/page:num/"
 
+# Fundamentals notes (the _fundamentals/ folder, a submodule of the AI-Fundamentals repo)
+collections:
+  fundamentals:
+    output: true
+    permalink: /fundamentals/:name/
+
 # Default YAML values (more information on Jekyll's site)
 defaults:
   -
